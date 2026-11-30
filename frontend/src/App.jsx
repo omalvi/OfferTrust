@@ -3,19 +3,9 @@ import { useEffect, useState } from 'react';
 import './App.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const theme = {
-  bg: '#080910',
-  panel: '#11121d',
-  border: '#25263a',
-  purple: '#9061ff',
-  muted: '#9293aa',
-  text: '#f5f4fc'
-};
 
 function App() {
-  const [loggedIn, setLoggedIn] = useState(
-    Boolean(localStorage.getItem('offertrust_token'))
-  );
+  const [loggedIn, setLoggedIn] = useState(Boolean(localStorage.getItem('offertrust_token')));
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [activeTab, setActiveTab] = useState('Dashboard');
@@ -88,9 +78,7 @@ function App() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token()}`
         },
-        body: JSON.stringify({
-          remarks: 'Reviewed from OfferTrust dashboard'
-        })
+        body: JSON.stringify({ remarks: 'Reviewed from OfferTrust dashboard' })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Verification failed');
@@ -126,7 +114,7 @@ function App() {
   };
 
   const menu = [
-    ['Dashboard', '▦'],
+    ['Dashboard', '◈'],
     ['Job Offers', '▤'],
     ['Verification', '✓'],
     ['Upload Document', '↑'],
@@ -140,417 +128,223 @@ function App() {
   const role = o => o.job_title || o.role || 'Software Developer';
   const count = s => offers.filter(o => status(o).toLowerCase() === s.toLowerCase()).length;
 
-  const card = {
-    background: 'linear-gradient(145deg,#171827,#10111b)',
-    border: `1px solid ${theme.border}`,
-    borderRadius: 17,
-    padding: 22,
-    boxShadow: '0 12px 35px #0003'
-  };
-
-  const button = {
-    background: 'linear-gradient(110deg,#7739e8,#3977ed)',
-    color: 'white',
-    border: 0,
-    padding: '11px 17px',
-    borderRadius: 10,
-    cursor: 'pointer',
-    fontWeight: 700
-  };
-
-  const input = {
-    width: '100%',
-    padding: 13,
-    background: '#0b0c17',
-    border: '1px solid #34344c',
-    color: 'white',
-    borderRadius: 10,
-    marginTop: 8,
-    boxSizing: 'border-box'
-  };
-
   if (!loggedIn) {
     return (
-      <div style={{
-        minHeight: '100vh',
-        background: 'radial-gradient(ellipse at 15% 10%,#33205e,transparent 42%),#080910',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))',
-        color: 'white',
-        fontFamily: 'Inter,Arial,sans-serif'
-      }}>
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '8%',
-          minHeight: 400
-        }}>
-          <div style={{ fontSize: 23, color: '#b79aff', fontWeight: 800 }}>
-            ◈ OFFERTRUST
+      <div className="login-page">
+        <div className="login-orb orb-one" />
+        <div className="login-orb orb-two" />
+        <section className="login-intro">
+          <div className="brand"><span className="brand-symbol">◈</span> OFFERTRUST</div>
+          <div className="eyebrow">TRUSTED EMPLOYMENT INTELLIGENCE</div>
+          <h1>Trust every<br /><span>career move.</span></h1>
+          <p>A smarter platform for employment offer verification, document intelligence and trusted hiring.</p>
+          <div className="intro-pills">
+            <span>✦ Secure workspace</span>
+            <span>✦ Smart verification</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(38px,5vw,65px)', lineHeight: 1.1 }}>
-            Trust every<br />
-            <span style={{ color: '#a78bfa' }}>career move.</span>
-          </h1>
-          <p style={{ color: '#a4a3ba', fontSize: 17, lineHeight: 1.8, maxWidth: 440 }}>
-            A smarter platform for employment offer verification, document intelligence and trusted hiring.
-          </p>
-          <div style={{ color: '#8f80c5', marginTop: 25 }}>
-            ● Secure workspace　 ● Smart document processing
-          </div>
-        </div>
+          <div className="intro-decoration">◈</div>
+        </section>
 
-        <div style={{
-          display: 'grid',
-          placeItems: 'center',
-          padding: 25
-        }}>
-          <form onSubmit={login} style={{
-            ...card,
-            width: '100%',
-            maxWidth: 420,
-            padding: 35,
-            boxSizing: 'border-box'
-          }}>
-            <div style={{ fontSize: 32, textAlign: 'center' }}>◈</div>
-            <h2 style={{ textAlign: 'center', fontSize: 27 }}>Welcome back</h2>
-            <p style={{ textAlign: 'center', color: theme.muted }}>
-              Sign in to your OfferTrust workspace
-            </p>
+        <section className="login-side">
+          <form className="login-card" onSubmit={login}>
+            <div className="login-icon">◈</div>
+            <div className="eyebrow">WELCOME BACK</div>
+            <h2>Sign in to your space</h2>
+            <p className="muted">Access your OfferTrust workspace</p>
+
             <label>Email address</label>
-            <input style={input} type="email" value={email}
+            <input type="email" value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="Enter your email" required />
-            <label style={{ display: 'block', marginTop: 20 }}>Password</label>
-            <input style={input} type="password" value={password}
+
+            <label>Password</label>
+            <input type="password" value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Enter your password" required />
-            <button disabled={loading} style={{
-              ...button, width: '100%', marginTop: 25, padding: 14
-            }}>
-              {loading ? 'Signing in...' : 'Sign In →'}
+
+            <button className="primary-btn login-submit" disabled={loading}>
+              {loading ? 'Signing in...' : 'Enter workspace →'}
             </button>
-            {message && <p style={{ color: '#fb8d9b' }}>{message}</p>}
-            <p style={{ textAlign: 'center', color: '#77788f', fontSize: 12, marginTop: 25 }}>
-              Protected OfferTrust Workspace
-            </p>
+            {message && <div className="notice error">{message}</div>}
+            <div className="secure-note">◉ Protected OfferTrust Workspace</div>
           </form>
-        </div>
+        </section>
       </div>
     );
   }
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      background: theme.bg,
-      color: theme.text,
-      fontFamily: 'Inter,Arial,sans-serif'
-    }}>
-      <aside style={{
-        width: 245,
-        flexShrink: 0,
-        background: '#10111b',
-        borderRight: `1px solid ${theme.border}`,
-        padding: 22,
-        display: 'flex',
-        flexDirection: 'column',
-        boxSizing: 'border-box'
-      }}>
-        <div style={{
-          fontSize: 23,
-          fontWeight: 800,
-          color: '#b99aff',
-          marginBottom: 45
-        }}>◈ OfferTrust</div>
+    <div className="workspace">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
 
-        <p style={{
-          color: '#77788f',
-          fontSize: 10,
-          letterSpacing: 2,
-          fontWeight: 800
-        }}>MAIN MENU</p>
+      <aside className="sidebar">
+        <div className="brand sidebar-brand">
+          <span className="brand-symbol">◈</span> OfferTrust
+        </div>
 
-        {menu.map(([item, icon]) => (
-          <button key={item} onClick={() => {
-            setActiveTab(item);
-            setMessage('');
-          }} style={{
-            padding: '14px 13px',
-            marginBottom: 7,
-            border: 0,
-            borderRadius: 11,
-            textAlign: 'left',
-            color: activeTab === item ? '#fff' : '#999ab1',
-            background: activeTab === item
-              ? 'linear-gradient(100deg,#6034a7,#302452)'
-              : 'transparent',
-            cursor: 'pointer',
-            fontSize: 14,
-            fontWeight: activeTab === item ? 700 : 500
-          }}>
-            <span style={{ marginRight: 13 }}>{icon}</span>{item}
-          </button>
-        ))}
+        <div className="nav-label">WORKSPACE</div>
+        <nav className="navigation">
+          {menu.map(([item, icon]) => (
+            <button key={item}
+              className={`nav-item ${activeTab === item ? 'active' : ''}`}
+              onClick={() => { setActiveTab(item); setMessage(''); }}>
+              <span className="nav-icon">{icon}</span>
+              <span>{item}</span>
+              {activeTab === item && <span className="nav-indicator" />}
+            </button>
+          ))}
+        </nav>
 
-        <div style={{ marginTop: 'auto' }}>
-          <div style={{
-            background: '#191a29',
-            border: `1px solid ${theme.border}`,
-            padding: 14,
-            borderRadius: 12,
-            marginBottom: 14
-          }}>
-            <div style={{ color: '#b99aff', fontWeight: 700 }}>● Admin</div>
-            <small style={{ color: theme.muted }}>Workspace active</small>
+        <div className="sidebar-bottom">
+          <div className="admin-card">
+            <div className="admin-avatar">A</div>
+            <div><strong>Administrator</strong><small>Workspace active</small></div>
+            <span className="online-dot" />
           </div>
-          <button onClick={logout} style={{
-            ...button, width: '100%', background: '#321c2a', color: '#ffabbc'
-          }}>↪ Sign Out</button>
+          <button className="logout-btn" onClick={logout}>↪ Sign Out</button>
         </div>
       </aside>
 
-      <main style={{
-        flex: 1,
-        minWidth: 0,
-        padding: '30px clamp(16px,3vw,38px)'
-      }}>
-        <header style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 15,
-          borderBottom: `1px solid ${theme.border}`,
-          paddingBottom: 22
-        }}>
+      <main className="main-content">
+        <header className="topbar">
           <div>
-            <p style={{ color: theme.purple, fontSize: 11, letterSpacing: 2 }}>
-              OFFERTRUST / WORKSPACE
-            </p>
-            <h1 style={{ fontSize: 28, margin: '5px 0' }}>{activeTab}</h1>
-            <p style={{ color: theme.muted, margin: 0, fontSize: 13 }}>
-              Your employment verification command center.
-            </p>
+            <div className="breadcrumb">OFFERTRUST <span>/</span> WORKSPACE</div>
+            <h1>{activeTab}</h1>
+            <p>Employment verification command center.</p>
           </div>
-          <button onClick={loadData} style={button}>↻ Refresh</button>
+          <div className="top-actions">
+            <div className="live-status"><span /> System online</div>
+            <button className="refresh-btn" onClick={loadData}>↻ Refresh</button>
+          </div>
         </header>
 
-        {message && (
-          <div style={{
-            ...card, marginTop: 20, color: '#c5aaff', fontSize: 14
-          }}>{message}</div>
-        )}
+        {message && <div className="notice">{message}</div>}
 
         {activeTab === 'Dashboard' && <>
-          <div style={{
-            ...card,
-            marginTop: 25,
-            background: 'radial-gradient(ellipse at right,#3b286b,#171827 65%)'
-          }}>
-            <p style={{ color: '#c7aaff', fontSize: 12 }}>OVERVIEW</p>
-            <h2 style={{ fontSize: 26, margin: '8px 0' }}>
-              Welcome to OfferTrust
-            </h2>
-            <p style={{ color: '#c2bdd3', marginBottom: 0 }}>
-              Monitor employment offers and verification activity from one place.
-            </p>
+          <section className="hero-panel">
+            <div className="hero-content">
+              <div className="eyebrow">YOUR TRUST WORKSPACE</div>
+              <h2>Welcome to <span>OfferTrust.</span></h2>
+              <p>Monitor employment offers and verification activity from one intelligent workspace.</p>
+              <button className="hero-button" onClick={() => setActiveTab('Verification')}>
+                Explore verification <span>↗</span>
+              </button>
+            </div>
+            <div className="hero-art">
+              <div className="hero-ring ring-a" />
+              <div className="hero-ring ring-b" />
+              <div className="hero-core">◈</div>
+              <div className="floating-chip chip-a">✦ Secure</div>
+              <div className="floating-chip chip-b">✓ Trusted</div>
+            </div>
+            <div className="hero-glow" />
+          </section>
+
+          <div className="section-heading">
+            <div><div className="eyebrow">LIVE OVERVIEW</div><h2>Workspace analytics</h2></div>
+            <span className="period-tag">All time</span>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
-            gap: 17,
-            marginTop: 22
-          }}>
+          <section className="stats-grid">
             {[
-              ['Total Offers', stats.total_offers ?? offers.length, '▤'],
-              ['Verified', stats.verified ?? count('Verified'), '✓'],
-              ['Pending', stats.pending ?? count('Pending'), '◷'],
-              ['Rejected', stats.rejected ?? count('Rejected'), '⚑']
-            ].map(([label, value, icon]) => (
-              <div key={label} style={card}>
-                <div style={{ color: theme.purple, fontSize: 25 }}>{icon}</div>
-                <h2 style={{ fontSize: 34, margin: '15px 0 5px' }}>{value}</h2>
-                <span style={{ color: theme.muted, fontSize: 13 }}>{label}</span>
+              ['Total Offers', stats.total_offers ?? offers.length, '▤', 'All submissions', 'violet'],
+              ['Verified', stats.verified ?? count('Verified'), '✓', 'Successfully verified', 'green'],
+              ['Pending', stats.pending ?? count('Pending'), '◷', 'Awaiting review', 'blue'],
+              ['Rejected', stats.rejected ?? count('Rejected'), '×', 'Rejected submissions', 'rose']
+            ].map(([label, value, icon, sub, color]) => (
+              <div className={`stat-card ${color}`} key={label}>
+                <div className="stat-top"><span>{label}</span><span className="stat-icon">{icon}</span></div>
+                <div className="stat-value">{value}</div>
+                <div className="stat-sub">{sub}</div>
+                <div className="stat-decoration" />
               </div>
             ))}
-          </div>
+          </section>
 
-          <div style={{ ...card, marginTop: 23 }}>
-            <h2>Recent Job Offers</h2>
+          <section className="panel recent-panel">
+            <div className="panel-heading">
+              <div><div className="eyebrow">LATEST ACTIVITY</div><h2>Recent job offers</h2></div>
+              <button className="text-button" onClick={() => setActiveTab('Job Offers')}>View all ↗</button>
+            </div>
             <OfferTable offers={offers.slice(0, 5)} name={name}
               company={company} role={role} status={status} />
-          </div>
+          </section>
         </>}
 
-        {activeTab === 'Job Offers' && <div style={{ ...card, marginTop: 25 }}>
-          <h2>All Job Offers</h2>
-          <OfferTable offers={offers} name={name} company={company}
-            role={role} status={status} />
-        </div>}
+        {activeTab === 'Job Offers' && <section className="panel content-panel">
+          <div className="panel-heading"><div><div className="eyebrow">EMPLOYMENT RECORDS</div><h2>All job offers</h2></div></div>
+          <OfferTable offers={offers} name={name} company={company} role={role} status={status} />
+        </section>}
 
-        {activeTab === 'Verification' && <div style={{ ...card, marginTop: 25 }}>
-          <h2>Verification Center</h2>
-          <p style={{ color: theme.muted }}>Review available employment offers.</p>
+        {activeTab === 'Verification' && <section className="panel content-panel">
+          <div className="panel-heading"><div><div className="eyebrow">REVIEW CENTER</div><h2>Verification center</h2></div></div>
+          <p className="muted">Review available employment offers and verify records.</p>
           <OfferTable offers={offers} name={name} company={company}
             role={role} status={status} onVerify={verifyOffer} />
-        </div>}
+        </section>}
 
-        {activeTab === 'Upload Document' && <div style={{
-          ...card, marginTop: 25, maxWidth: 850
-        }}>
-          <h2>Document Intelligence</h2>
-          <p style={{ color: theme.muted }}>
-            Upload an offer letter to extract its text using OCR.
-          </p>
-          <div style={{
-            border: '2px dashed #514477',
-            borderRadius: 15,
-            textAlign: 'center',
-            padding: 35,
-            marginTop: 20,
-            background: '#0c0d18'
-          }}>
-            <div style={{ fontSize: 43 }}>📄</div>
-            <h3>Upload your offer letter</h3>
-            <p style={{ color: theme.muted, fontSize: 13 }}>
-              PDF, PNG or JPG · Maximum 10 MB
-            </p>
+        {activeTab === 'Upload Document' && <section className="panel content-panel upload-panel">
+          <div className="eyebrow">DOCUMENT INTELLIGENCE</div>
+          <h2>Upload an offer letter</h2>
+          <p className="muted">Extract information from PDF or image documents.</p>
+          <label className="drop-zone">
             <input type="file" accept=".pdf,.png,.jpg,.jpeg"
-              onChange={e => setFile(e.target.files[0])}
-              style={{ maxWidth: '100%' }} />
-            {file && <p style={{ color: '#c5aaff' }}>{file.name}</p>}
-          </div>
-          <button disabled={loading} onClick={uploadDocument}
-            style={{ ...button, marginTop: 20 }}>
-            {loading ? 'Processing...' : '↑ Upload & Extract'}
+              onChange={e => setFile(e.target.files[0])} />
+            <span className="upload-icon">↑</span>
+            <strong>{file ? file.name : 'Choose a document'}</strong>
+            <span>PDF, PNG or JPG · Maximum 10 MB</span>
+            <span className="choose-file">Browse files</span>
+          </label>
+          <button disabled={loading} onClick={uploadDocument} className="primary-btn">
+            {loading ? 'Processing...' : 'Upload & Extract →'}
           </button>
-          {extractedText && <div style={{ marginTop: 25 }}>
-            <h3>Extracted Text</h3>
-            <pre style={{
-              whiteSpace: 'pre-wrap',
-              overflowWrap: 'anywhere',
-              background: '#090a12',
-              border: `1px solid ${theme.border}`,
-              padding: 18,
-              borderRadius: 12,
-              maxHeight: 350,
-              overflow: 'auto',
-              color: '#c9c9dc'
-            }}>{extractedText}</pre>
-          </div>}
-        </div>}
+          {extractedText && <div className="extracted"><h3>Extracted text</h3><pre>{extractedText}</pre></div>}
+        </section>}
 
-        {activeTab === 'Candidates' && <div style={{ ...card, marginTop: 25 }}>
-          <h2>Candidate Records</h2>
-          <p style={{ color: theme.muted }}>
-            Candidates associated with available offers.
-          </p>
-          <OfferTable offers={offers} name={name} company={company}
-            role={role} status={status} />
-        </div>}
+        {activeTab === 'Candidates' && <section className="panel content-panel">
+          <div className="eyebrow">PEOPLE DIRECTORY</div><h2>Candidate records</h2>
+          <OfferTable offers={offers} name={name} company={company} role={role} status={status} />
+        </section>}
 
-        {activeTab === 'Reports' && <div style={{ ...card, marginTop: 25 }}>
-          <h2>Verification Reports</h2>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))',
-            gap: 15
-          }}>
+        {activeTab === 'Reports' && <section className="panel content-panel">
+          <div className="eyebrow">ANALYTICS</div><h2>Verification reports</h2>
+          <div className="report-grid">
             {['Verified', 'Pending', 'Rejected'].map(s => (
-              <div key={s} style={{
-                background: '#0b0c17',
-                border: `1px solid ${theme.border}`,
-                padding: 20,
-                borderRadius: 13
-              }}>
-                <h2 style={{ fontSize: 30 }}>{count(s)}</h2>
-                <p style={{ color: theme.muted }}>{s} Offers</p>
+              <div className="report-card" key={s}>
+                <span>{s} offers</span><strong>{count(s)}</strong>
               </div>
             ))}
           </div>
-        </div>}
+        </section>}
 
-        <footer style={{
-          color: '#65667e',
-          fontSize: 12,
-          padding: '35px 0 10px',
-          textAlign: 'center'
-        }}>© 2026 OfferTrust · Employment Verification Platform</footer>
+        <footer>© 2026 OfferTrust · Employment Verification Platform</footer>
       </main>
     </div>
   );
 }
 
 function OfferTable({ offers, name, company, role, status, onVerify }) {
-  if (!offers.length) return (
-    <p style={{ color: '#9293aa' }}>No offers found.</p>
-  );
+  if (!offers.length) return <div className="empty-state"><span>◈</span><h3>No offers found</h3><p>Records will appear here when available.</p></div>;
 
   return (
-    <div style={{ overflowX: 'auto', marginTop: 15 }}>
-      <table style={{
-        width: '100%',
-        minWidth: 570,
-        borderCollapse: 'collapse',
-        textAlign: 'left'
-      }}>
-        <thead>
-          <tr style={{ color: '#999ab1', fontSize: 12 }}>
-            {['Candidate', 'Company', 'Position', 'Status', 'Action'].map(x =>
-              <th key={x} style={{
-                padding: 14,
-                borderBottom: '1px solid #303147'
-              }}>{x}</th>
-            )}
-          </tr>
-        </thead>
+    <div className="table-wrap">
+      <table>
+        <thead><tr>{['Candidate', 'Company', 'Position', 'Status', 'Action'].map(x => <th key={x}>{x}</th>)}</tr></thead>
         <tbody>
           {offers.map((o, i) => {
             const s = status(o);
-            const color = s === 'Verified' ? '#4ade80'
-              : s === 'Rejected' ? '#fb7185' : '#fbbf24';
+            const cls = s.toLowerCase() === 'verified' ? 'verified'
+              : s.toLowerCase() === 'rejected' ? 'rejected' : 'pending';
             return (
               <tr key={o.id || o.offer_id || i}>
-                {[name(o), company(o), role(o)].map((v, j) =>
-                  <td key={j} style={{
-                    padding: 14,
-                    borderBottom: '1px solid #25263a',
-                    color: '#deddeb',
-                    fontSize: 13
-                  }}>{v}</td>
-                )}
-                <td style={{
-                  padding: 14,
-                  borderBottom: '1px solid #25263a'
-                }}>
-                  <span style={{
-                    color,
-                    background: `${color}18`,
-                    padding: '6px 10px',
-                    borderRadius: 20,
-                    fontSize: 12
-                  }}>{s}</span>
-                </td>
-                <td style={{
-                  padding: 14,
-                  borderBottom: '1px solid #25263a'
-                }}>
-                  {onVerify && s !== 'Verified'
-                    ? <button onClick={() => onVerify(o.id)}
-                      style={{
-                        background: '#6034a7',
-                        color: 'white',
-                        border: 0,
-                        borderRadius: 8,
-                        padding: '8px 12px',
-                        cursor: 'pointer'
-                      }}>Verify</button>
-                    : '—'}
-                </td>
+                <td><strong>{name(o)}</strong></td>
+                <td>{company(o)}</td>
+                <td>{role(o)}</td>
+                <td><span className={`status-pill ${cls}`}>{s}</span></td>
+                <td>{onVerify && s !== 'Verified'
+                  ? <button className="verify-btn" onClick={() => onVerify(o.id)}>Verify ↗</button>
+                  : <span className="dash">—</span>}</td>
               </tr>
             );
           })}
